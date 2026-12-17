@@ -4,533 +4,578 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#180d28">
-<title>A Little Forever | For Aadhi ♡</title>
+<title>For My Kunjaaa ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --pink: #ff76b7;
-  --rose: #ffb5d5;
-  --purple: #a879ff;
-  --white: #fff7fc;
-  --dark: #180d28;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
-* { box-sizing: border-box; }
 
 body {
-  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fff0f3, #ffe0e8, #fff7f0);
+  color: #754653;
   min-height: 100vh;
   overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 20% 15%, #57255f 0%, transparent 42%),
-    radial-gradient(ellipse at 85% 80%, #382052 0%, transparent 45%),
-    var(--dark);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
 }
 
 .scene {
   display: none;
-  min-height: 100svh;
-  padding: 36px 20px;
+  min-height: 100vh;
+  padding: 35px 20px;
+  text-align: center;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  text-align: center;
-  position: relative;
-  isolation: isolate;
+  animation: fadeIn 1s ease;
 }
 
 .scene.active {
   display: flex;
-  animation: sceneIn 1s ease both;
 }
 
-@keyframes sceneIn {
-  from { opacity: 0; transform: translateY(18px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.glow {
-  text-shadow: 0 0 12px #ff83c7, 0 0 32px #d54ba9;
-}
-
-.eyebrow {
-  color: #ffc2df;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
+h1, h2 {
+  font-family: 'Playfair Display', serif;
 }
 
 h1 {
-  font-size: clamp(38px, 9vw, 76px);
-  line-height: 1.08;
-  margin: 18px 0;
-  font-weight: 800;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  margin-bottom: 20px;
 }
 
 h2 {
-  font-size: clamp(30px, 7vw, 52px);
-  line-height: 1.15;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  margin-bottom: 20px;
 }
 
 p {
-  line-height: 1.8;
-  max-width: 600px;
+  line-height: 1.9;
+  font-size: 1rem;
+  max-width: 700px;
+  margin: 10px auto;
 }
 
-.script {
-  font-family: 'Caveat', cursive;
-  font-size: clamp(28px, 6vw, 44px);
-  color: #ffc3df;
+.small {
+  font-size: .9rem;
+  letter-spacing: 2px;
 }
 
-.primary-btn {
-  border: 0;
-  border-radius: 40px;
-  padding: 16px 28px;
-  margin-top: 26px;
-  color: #32142e;
-  font-weight: 800;
-  background: linear-gradient(110deg, #ffc1df, #ff78ba, #d7a5ff);
-  box-shadow: 0 0 25px #ff76b755, 0 8px 30px #0005;
-  transition: transform .25s, box-shadow .25s;
+button {
+  border: none;
+  background: #c76b83;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 35px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 25px;
+  box-shadow: 0 7px 20px #c76b8340;
+  transition: .3s;
 }
 
-.primary-btn:hover {
+button:hover {
   transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 0 38px #ff76b7aa;
+  background: #a94f69;
 }
 
-.heart-core {
-  font-size: clamp(75px, 18vw, 130px);
-  animation: heartbeat 1.3s infinite;
-  filter: drop-shadow(0 0 22px #ff6db8);
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  opacity: .7;
+  animation: floatUp 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scene 1 */
+.big-heart {
+  font-size: 90px;
+  animation: heartbeat 1.4s infinite;
 }
 
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.15); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.1); }
+  50% { transform: scale(1.2); }
 }
 
-.floating {
-  position: fixed;
-  z-index: -1;
-  bottom: -50px;
-  pointer-events: none;
-  animation: floatUp linear forwards;
-  opacity: .8;
+/* Scene 2 */
+.love-card, .letter-card, .future-card {
+  width: min(92%, 750px);
+  background: #ffffffb8;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 12px 40px #a94f691c;
+  backdrop-filter: blur(8px);
 }
 
-@keyframes floatUp {
-  to { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
-}
-
-/* Confession */
-.big-love {
-  color: #ff9bcb;
-  font-size: clamp(42px, 10vw, 85px);
-  font-weight: 800;
-  animation: lovePulse 1.5s infinite alternate;
-  text-shadow: 0 0 15px #ff72b8, 0 0 45px #e04fa5;
-}
-
-@keyframes lovePulse {
-  from { transform: scale(.97); }
-  to { transform: scale(1.04); }
-}
-
-/* Couple animation */
-.couple-stage {
-  width: min(440px, 95vw);
-  height: 310px;
+/* Scene 3 - Animated couple */
+.couple {
   position: relative;
-  margin: 18px auto;
-  overflow: hidden;
+  width: 280px;
+  height: 240px;
+  margin: 25px auto;
 }
 
-.character {
+.person {
   position: absolute;
-  bottom: 25px;
-  width: 135px;
-  height: 195px;
-  transition: transform 2.2s cubic-bezier(.2,.8,.2,1);
+  top: 40px;
+  width: 100px;
+  height: 145px;
+  transition: 1.5s ease;
 }
 
-.girl { left: 7%; }
-.boy { right: 7%; }
+.person.left { left: 15px; }
+.person.right { right: 15px; }
 
-.character .head {
-  width: 102px;
-  height: 105px;
-  border-radius: 48% 48% 45% 45%;
-  position: absolute;
-  top: 0;
-  left: 16px;
-  background: #ffd2b3;
-  border: 3px solid #fff1e8;
+.head {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  margin: auto;
+  position: relative;
   z-index: 2;
-  box-shadow: 0 0 20px #ffb2d055;
 }
 
-.character .body {
-  width: 120px;
-  height: 115px;
-  position: absolute;
-  bottom: 0;
-  left: 7px;
-  border-radius: 55px 55px 20px 20px;
-  background: #ff80b8;
+.left .head { background: #f3bd99; }
+.right .head { background: #e9a982; }
+
+.body-shape {
+  width: 100px;
+  height: 90px;
+  border-radius: 45px 45px 20px 20px;
+  margin-top: -3px;
 }
 
-.boy .body { background: #a879ff; }
+.left .body-shape { background: #d9829c; }
+.right .body-shape { background: #8299bd; }
 
-.character .hair {
+.hair {
   position: absolute;
-  top: -8px;
-  left: 11px;
-  width: 112px;
-  height: 52px;
-  background: #43233a;
-  border-radius: 60% 60% 25% 25%;
+  top: -5px;
+  left: 0;
+  width: 78px;
+  height: 35px;
+  border-radius: 50% 50% 20% 20%;
+  background: #50332f;
   z-index: 3;
 }
 
-.boy .hair { background: #39223b; }
-
-.character .eye {
+.eye {
   position: absolute;
-  width: 7px;
-  height: 10px;
+  top: 39px;
+  left: 22px;
+  width: 5px;
+  height: 5px;
+  background: #513b38;
   border-radius: 50%;
-  background: #49253a;
-  top: 49px;
-  z-index: 4;
 }
 
-.character .eye.left { left: 43px; }
-.character .eye.right { right: 43px; }
+.eye.second { left: 50px; }
 
-.character .smile {
+.cheek {
   position: absolute;
-  left: 42px;
-  top: 69px;
-  width: 19px;
-  height: 10px;
-  border-bottom: 3px solid #b54e68;
+  top: 51px;
+  left: 12px;
+  width: 12px;
+  height: 7px;
   border-radius: 50%;
-  z-index: 4;
+  background: #e98b9e;
 }
 
-.character .blush {
-  position: absolute;
-  top: 67px;
-  left: 19px;
-  width: 20px;
-  height: 11px;
-  background: #ff8b9c;
-  filter: blur(5px);
-  border-radius: 50%;
-  z-index: 4;
-}
+.cheek.second { left: 54px; }
 
-.character .blush.right { left: 79px; }
+.kissing .left { transform: translateX(65px) rotate(5deg); }
+.kissing .right { transform: translateX(-65px) rotate(-5deg); }
 
 .kiss-heart {
+  font-size: 35px;
   position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%) scale(0);
-  font-size: 55px;
-  z-index: 5;
+  top: 10px;
+  left: 120px;
   opacity: 0;
+  transform: scale(.3);
 }
 
-.couple-stage.kissing .girl {
-  transform: translateX(76px) rotate(7deg);
+.kissing .kiss-heart {
+  animation: kiss 1.2s forwards;
 }
 
-.couple-stage.kissing .boy {
-  transform: translateX(-76px) rotate(-7deg);
+@keyframes kiss {
+  50% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-.couple-stage.kissing .kiss-heart {
-  animation: kissPop 1.1s 2.1s forwards;
-}
-
-@keyframes kissPop {
-  0% { opacity: 0; transform: translateX(-50%) scale(0); }
-  50% { opacity: 1; transform: translateX(-50%) scale(1.4); }
-  100% { opacity: 0; transform: translateX(-50%) scale(.8) translateY(-35px); }
-}
-
-.kiss-caption {
-  opacity: 0;
-  transition: opacity 1s;
-}
-
-.kissing + .kiss-caption { opacity: 1; }
-
-.letter-card {
-  width: min(640px, 94vw);
-  padding: 28px 25px;
-  border: 1px solid #ffc2df55;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #ffffff13, #ff9bcb0c);
-  box-shadow: 0 20px 70px #0004, inset 0 0 25px #ffb5d511;
+/* Scene 4 */
+#typedLetter {
+  white-space: pre-line;
   text-align: left;
-  min-height: 270px;
+  min-height: 180px;
 }
 
-#letterText {
-  white-space: pre-wrap;
-  font-family: 'Caveat', cursive;
-  font-size: clamp(22px, 5vw, 29px);
-  line-height: 1.55;
-  color: #ffe0ef;
+/* Scene 5 */
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
 }
 
-.cursor {
+.time-item {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  min-width: 110px;
+  box-shadow: 0 5px 18px #a94f6915;
+}
+
+.time-item strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  color: #bd627b;
+}
+
+/* Scene 6 */
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
   display: inline-block;
-  width: 2px;
-  height: 23px;
-  background: #ff8cc6;
-  animation: blink .7s infinite;
+  animation: envelopeFloat 2s ease-in-out infinite;
 }
 
-@keyframes blink { 50% { opacity: 0; } }
-
-.future-card {
-  padding: 28px;
-  width: min(600px, 94vw);
-  border-radius: 25px;
-  background: #ffffff0d;
-  border: 1px solid #ffc2df66;
-  box-shadow: 0 0 45px #b36bff22;
+@keyframes envelopeFloat {
+  50% { transform: translateY(-12px) rotate(3deg); }
 }
 
-.stars {
-  font-size: 25px;
-  letter-spacing: 12px;
-  color: #ffe2a9;
-  animation: starGlow 2s infinite alternate;
+#futureLetter {
+  display: none;
+  text-align: left;
+  white-space: pre-line;
+  line-height: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  margin-top: 25px;
 }
 
-@keyframes starGlow {
-  to { text-shadow: 0 0 20px #ffe2a9; }
+.signature {
+  text-align: right;
+  margin-top: 25px;
+  font-style: italic;
+  font-size: 1.2rem;
 }
 
-.small-note {
-  font-size: 12px;
-  color: #d9bfd9;
-  margin-top: 24px;
+.final-message {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  margin-top: 30px;
+  color: #b65370;
 }
 
-@media (max-width: 480px) {
-  .scene { padding: 28px 16px; }
-  .couple-stage { transform: scale(.88); margin: -5px auto; }
-  .character { transform-origin: bottom center; }
-  .couple-stage.kissing .girl { transform: translateX(62px) rotate(7deg); }
-  .couple-stage.kissing .boy { transform: translateX(-62px) rotate(-7deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+@media(max-width: 500px) {
+  .love-card, .letter-card, .future-card {
+    padding: 22px 18px;
   }
+  p { font-size: .93rem; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SCENE 1 -->
+<!-- SCENE 1: WELCOME -->
 <section class="scene active" id="scene1">
-  <div class="eyebrow">A little surprise from your Ammu ♡</div>
-  <div class="heart-core">💗</div>
-  <h1 class="glow">Heyyyy,<br>my Kunjaaaa!</h1>
-  <p class="script">I made a little universe for you...</p>
-  <p>Before you go anywhere, take a deep breath and give me that cute smile of yours.</p>
-  <button class="primary-btn" onclick="goTo(2)">Open your little surprise ♡</button>
-  <div class="small-note">Made with an unreasonable amount of love.</div>
+  <div class="big-heart">💗</div>
+  <p class="small">A LITTLE SOMETHING FROM YOUR AMMU</p>
+  <h1>Heyyyy, My Kunjaaaa!</h1>
+  <p>So... you thought your birthday surprise was going to be ordinary?</p>
+  <p>Well, my love, I have a little story waiting for you. ♡</p>
+  <button onclick="goTo(2)">Let's begin, birthday boy ✨</button>
 </section>
 
-<!-- SCENE 2 -->
+<!-- SCENE 2: LOVE CONFESSION -->
 <section class="scene" id="scene2">
-  <div class="eyebrow">One thing I need you to know</div>
-  <div class="heart-core">💞</div>
-  <h1 class="big-love">I LOVEEEE<br>YOUUUUU!</h1>
-  <h2 class="glow">KUNJAAAAAAA!!!</h2>
-  <p class="script">More than all these little hearts can ever show.</p>
-  <button class="primary-btn" onclick="goTo(3)">Come a little closer 💋</button>
+  <div class="love-card">
+    <div style="font-size:65px">🥹💗</div>
+    <h1>I LOVEEEE YOUUUU!</h1>
+    <h2>KUNJAAAAAAA!!!</h2>
+    <p>
+      Out of all the people in this world, somehow my heart found you.
+      And if I had to choose all over again, in every lifetime,
+      in every version of this universe...
+    </p>
+    <p><strong>I'd still choose you. Every single time. ♡</strong></p>
+  </div>
+  <button onclick="goTo(3)">Wait... there's more 😚</button>
 </section>
 
-<!-- SCENE 3 -->
+<!-- SCENE 3: COUPLE ANIMATION -->
 <section class="scene" id="scene3">
-  <div class="eyebrow">A tiny virtual hug... and a kiss</div>
-  <h2 class="glow">Come here, my love!</h2>
+  <p class="small">A LITTLE LOVE STORY</p>
+  <h2>Two silly hearts. One beautiful story. 💞</h2>
 
-  <div class="couple-stage" id="couple">
-    <div class="character girl">
-      <div class="head"></div>
-      <div class="hair"></div>
-      <div class="eye left"></div>
-      <div class="eye right"></div>
-      <div class="smile"></div>
-      <div class="blush"></div>
-      <div class="blush right"></div>
-      <div class="body"></div>
+  <div class="couple" id="couple">
+    <div class="person left">
+      <div class="head">
+        <div class="hair"></div>
+        <div class="eye"></div>
+        <div class="eye second"></div>
+        <div class="cheek"></div>
+        <div class="cheek second"></div>
+      </div>
+      <div class="body-shape"></div>
     </div>
 
-    <div class="character boy">
-      <div class="head"></div>
-      <div class="hair"></div>
-      <div class="eye left"></div>
-      <div class="eye right"></div>
-      <div class="smile"></div>
-      <div class="blush"></div>
-      <div class="blush right"></div>
-      <div class="body"></div>
+    <div class="person right">
+      <div class="head">
+        <div class="hair"></div>
+        <div class="eye"></div>
+        <div class="eye second"></div>
+        <div class="cheek"></div>
+        <div class="cheek second"></div>
+      </div>
+      <div class="body-shape"></div>
     </div>
 
     <div class="kiss-heart">💋</div>
   </div>
 
-  <p class="script kiss-caption" id="kissCaption">Mwaaaaaah! One for youuu! 💗</p>
-  <p id="kissIntro">Ready? Sending you the biggest virtual kiss...</p>
-  <button class="primary-btn" id="kissButton" onclick="startKiss()">Send me that kiss! 💋</button>
-  <button class="primary-btn" id="kissNext" style="display:none" onclick="goTo(4)">I have something to tell you ♡</button>
+  <p id="kissText">And now... let these two finally meet! 🥰</p>
+  <button id="kissButton" onclick="startKiss()">Make them kiss! 💋</button>
+  <button id="nextKiss" style="display:none" onclick="goTo(4)">Awww, next chapter ♡</button>
 </section>
 
-<!-- SCENE 4 -->
+<!-- SCENE 4: PERSONAL LETTER -->
 <section class="scene" id="scene4">
-  <div class="eyebrow">A letter from your Ammu</div>
-  <h2 class="glow">A little piece of my heart...</h2>
   <div class="letter-card">
-    <div class="script">My dearest Kunja,</div>
-    <p id="letterText"></p><span class="cursor" id="cursor"></span>
+    <p class="small">FROM YOUR AMMU, WITH ALL HER HEART</p>
+    <h2>A Letter For You ♡</h2>
+    <p id="typedLetter"></p>
+    <div class="signature">Forever yours,<br>Your Ammu 💗</div>
   </div>
-  <button class="primary-btn" id="letterNext" style="display:none" onclick="goTo(5)">There's one more surprise... ✨</button>
+  <button onclick="goTo(5)">Now, let's travel into the future ✨</button>
 </section>
 
-<!-- SCENE 5 -->
+<!-- SCENE 5: FUTURE INTRODUCTION -->
 <section class="scene" id="scene5">
-  <div class="stars">✦ ✧ ✦ ✧ ✦</div>
-  <div class="heart-core">🌌</div>
-  <div class="eyebrow">A little journey through time</div>
-  <h1 class="glow">Our 2035</h1>
-  <h2 class="script">A letter from the future...</h2>
+  <p class="small">A LITTLE TIME TRAVEL, MY LOVE</p>
+  <h1>Our Story Doesn't End Here...</h1>
+  <p>Somewhere between yesterday, today and tomorrow, there is an entire lifetime waiting for us.</p>
+
+  <div class="timeline">
+    <div class="time-item"><strong>2024</strong>Where it began ♡</div>
+    <div class="time-item"><strong>2026</strong>Our little now 💗</div>
+    <div class="time-item"><strong>2030</strong>Dreaming bigger ✨</div>
+    <div class="time-item"><strong>2035</strong>Still us 🥹</div>
+  </div>
+
+  <div style="font-size:50px">⏳💌</div>
+  <h2>A Message From Our Future</h2>
+  <p>Imagine opening a letter written by the two of us, nine years from today...</p>
+  <button onclick="goTo(6)">Take me to 2035, Ammu ♡</button>
+</section>
+
+<!-- SCENE 6: THE 2035 LETTER -->
+<section class="scene" id="scene6">
+  <p class="small">21 DECEMBER 2035</p>
+  <h1>Dear Future Kunjaaa & Ammu...</h1>
+  <p>Nine years have passed. But some things never change. ♡</p>
 
   <div class="future-card">
-    <p>Somewhere beyond today, beyond all our little dreams, there's a version of us waiting to tell you something.</p>
-    <p class="script">Are you ready to meet our future selves?</p>
-    <button class="primary-btn" onclick="openFuture()">OPEN OUR 2035 LETTER ♡</button>
+    <div class="envelope" onclick="revealFuture()" id="envelope">💌</div>
+    <h2>Our 2035 Letter</h2>
+    <p id="envelopeHint">A little piece of our future is waiting inside.</p>
+
+    <button id="openLetterButton" onclick="revealFuture()">Open our letter ♡</button>
+
+    <div id="futureLetter"></div>
   </div>
 
-  <p class="small-note">Whatever the years bring, I hope we keep choosing each other.</p>
+  <div id="ending" style="display:none">
+    <div class="final-message">
+      WE MADE IT TO 2035! 🥹💗
+    </div>
+    <p>And if I could go back to the beginning, I'd still find my way to you.</p>
+    <h2>Happy 30th Birthday, My Kunjaaa! 🎂</h2>
+    <p>Here's to every yesterday, every today, and every tomorrow with you.</p>
+    <div style="font-size:45px">💗♾️💗</div>
+    <p><strong>I love you. Always.</strong></p>
+    <div class="signature">Your Ammu ♡</div>
+  </div>
 </section>
 
 <script>
-const futureURL =
-"https://sites.google.com/view/the-unexpected-storyline/the-last-chapter/our-2035-a-letter-from-the-future";
+/* FLOATING HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💗","💕","♡","✨","🌸"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 650);
 
+/* SCENE NAVIGATION */
 function goTo(number) {
-  document.querySelectorAll('.scene').forEach(scene => {
-    scene.classList.remove('active');
+  document.querySelectorAll(".scene").forEach(scene => {
+    scene.classList.remove("active");
   });
 
-  document.getElementById('scene' + number).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById("scene" + number).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
 
-  if (number === 4) startLetter();
+  if(number === 4) startPersonalLetter();
 }
 
-function makeFloatingHeart() {
-  const heart = document.createElement('div');
-  heart.className = 'floating';
-  heart.textContent = ['💗','💕','💖','✨','🌸','💞'][Math.floor(Math.random()*6)];
-  heart.style.left = Math.random()*100 + 'vw';
-  heart.style.fontSize = (15 + Math.random()*22) + 'px';
-  heart.style.animationDuration = (5 + Math.random()*6) + 's';
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 12000);
-}
-
-setInterval(makeFloatingHeart, 550);
+/* KISS ANIMATION */
+let kissed = false;
 
 function startKiss() {
-  const couple = document.getElementById('couple');
-  const button = document.getElementById('kissButton');
+  if(kissed) return;
+  kissed = true;
 
-  couple.classList.add('kissing');
-  button.style.display = 'none';
+  document.getElementById("couple").classList.add("kissing");
+  document.getElementById("kissText").innerText =
+    "A kiss from your Ammu, to her favourite human! 💋💗";
 
-  document.getElementById('kissIntro').textContent =
-    'Mwaaaaaaah! Sending a million kisses your way! 💋';
-
-  setTimeout(() => {
-    for (let i=0; i<22; i++) {
-      setTimeout(makeFloatingHeart, i*80);
-    }
-    document.getElementById('kissNext').style.display = 'inline-block';
-  }, 3300);
+  document.getElementById("kissButton").style.display = "none";
+  document.getElementById("nextKiss").style.display = "inline-block";
 }
 
-const letter =
-`I don't think words will ever be enough to explain how special you are to me.
+/* PERSONAL LETTER */
+const personalLetter = `My Kunjaaa,
 
-Thank you for being my person, my favourite smile, my happiness and a beautiful part of my story.
+I honestly don't know how to put everything I feel for you into words.
 
-I hope we never stop laughing at silly things, annoying each other, making memories and dreaming about all the little things we want to do together.
+You became such a special part of my life, and somewhere along the way, even the smallest things started reminding me of you.
 
-I don't know every detail of what tomorrow holds, but I know that I want to keep making beautiful memories with you.
+Thank you for being part of my story. Thank you for all the little memories, the laughter, the silly moments and everything that makes us... us.
 
-Happy Birthday, my Kunja!
+I know life won't always be perfect. There will be busy days, difficult days, misunderstandings and moments when things don't go according to plan.
 
-I love youuu, more than you know.
+But I hope we always remember why we started. I hope we keep choosing each other, keep growing together and keep finding reasons to laugh.
 
-Forever your Ammu. ♡`;
+I don't just want the beautiful moments with you. I want the ordinary ones too. The random conversations, the peaceful evenings, the adventures, the dreams and all the little things in between.
 
-let letterStarted = false;
+Happy Birthday, my favourite person.
 
-function startLetter() {
-  if (letterStarted) return;
-  letterStarted = true;
+You are loved more than these words could ever explain.
 
-  const output = document.getElementById('letterText');
-  const cursor = document.getElementById('cursor');
-  const next = document.getElementById('letterNext');
-  let i = 0;
+I love you, Kunjaaa. ♡`;
+
+let personalStarted = false;
+
+function startPersonalLetter() {
+  if(personalStarted) return;
+  personalStarted = true;
+
+  const target = document.getElementById("typedLetter");
+  let index = 0;
 
   function type() {
-    if (i < letter.length) {
-      output.textContent += letter.charAt(i);
-      i++;
-      setTimeout(type, letter.charAt(i-1) === '\n' ? 350 : 36);
-    } else {
-      cursor.style.display = 'none';
-      next.style.display = 'inline-block';
+    if(index < personalLetter.length) {
+      target.textContent += personalLetter.charAt(index);
+      index++;
+      setTimeout(type, 28);
     }
   }
 
   type();
 }
 
-function openFuture() {
-  window.location.href = futureURL;
+/* 2035 LETTER */
+const futureLetterText = `Dear Future Kunjaaa & Ammu... ♡
+
+Today is 21 December 2035.
+
+Can you believe it? Nine years have passed since the little world we were building in 2026.
+
+If you're reading this together, I hope you're smiling. I hope life has been kind to you both. And even if it hasn't always been easy, I hope you never stopped being a team.
+
+Remember 6 November 2024? That's where our story began. Look how far we've travelled since then!
+
+I hope we have built a home that feels like our favourite place in the world. A home filled with laughter, silly arguments, warm hugs, little traditions and memories that only we understand.
+
+I hope we have travelled to the places we once dreamed about. I hope we have celebrated each other's achievements, supported each other's ambitions and never stopped dreaming.
+
+To my Future Kunjaaa:
+
+I hope you're still that same person who makes me smile in the most unexpected ways. I hope you are happy, healthy and proud of the life you've built. And I hope you still know just how deeply your Ammu loves you.
+
+To my Future Ammu:
+
+I hope you've become everything the little girl inside you dreamed of becoming. I hope you are strong, independent, kind and happy. Never forget the dreams you carried in 2026. Keep growing, keep glowing and keep loving with your whole heart.
+
+And to both of us:
+
+Please don't let life make you forget the little things. Keep holding hands. Keep laughing at silly jokes. Keep apologising when you're wrong. Keep listening. Keep making time for each other.
+
+Choose kindness. Choose patience. Choose love.
+
+Because the best part of this story was never about reaching 2035. It was about having someone beside you through every single year.
+
+And if we could go back to the beginning, I hope we would choose each other all over again.
+
+Happy 30th Birthday, my Kunjaaa.
+
+Here is to the little story that became our forever.
+
+With all the love that nine years could never reduce,
+
+Your Ammu ♡`;
+
+let futureRevealed = false;
+
+function revealFuture() {
+  if(futureRevealed) return;
+  futureRevealed = true;
+
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("envelopeHint").style.display = "none";
+  document.getElementById("openLetterButton").style.display = "none";
+
+  const letter = document.getElementById("futureLetter");
+  letter.style.display = "block";
+
+  let index = 0;
+
+  function typeFuture() {
+    if(index < futureLetterText.length) {
+      letter.textContent += futureLetterText.charAt(index);
+      index++;
+      setTimeout(typeFuture, 24);
+    } else {
+      document.getElementById("ending").style.display = "block";
+      document.getElementById("ending").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  }
+
+  typeFuture();
 }
 </script>
 
