@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe of You & Me ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #32132f, #100b1c 65%, #05050d);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #ff9dcf;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  text-shadow: 0 0 20px #ff3d9a, 0 0 45px #c02b91;
+  margin: 22px 0;
+}
+
+h2 {
+  color: #ffc0dc;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  margin: 20px 0;
+}
+
+p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #f9dce9;
+  max-width: 650px;
+}
+
+button {
+  margin-top: 35px;
+  padding: 15px 28px;
+  border: 1px solid #ffaad5;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #f34c9c, #963cbd);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #e64b9c70;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 35px #ff6db9;
+}
+
+.small {
+  color: #d6a4c2;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  color: #ff83c1;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.glow {
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #ff70b5; }
+  to { text-shadow: 0 0 35px #ff70b5, 0 0 65px #c14fff; }
+}
+
+.letter {
+  width: min(100%, 700px);
+  background: linear-gradient(145deg, #381c38, #21162e);
+  border: 1px solid #a95a91;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 0 35px #e74a9c30;
+  text-align: left;
+}
+
+#letterText {
+  white-space: pre-line;
+  min-height: 260px;
+  font-size: 1.08rem;
+}
+
+.cursor::after {
+  content: "|";
+  color: #ff8bc5;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+footer {
+  color: #bb8da9;
+  font-size: 0.8rem;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts"></div>
+
+<!-- SCENE 1 -->
+<section class="screen active" id="scene1">
+  <div class="small">A LITTLE SOMETHING FROM YOUR AMMU</div>
+  <h1 class="glow">Heyyyy,<br>my Kunjaaaa... ❤️</h1>
+  <p>
+    Before you go anywhere...<br>
+    I need you to know that this little corner of the universe
+    was created only for you.
+  </p>
+  <button onclick="nextScene(2)">Open my little surprise ♡</button>
+  <footer>Made with an unreasonable amount of love.</footer>
+</section>
+
+<!-- SCENE 2 -->
+<section class="screen" id="scene2">
+  <div class="small">A VERY IMPORTANT ANNOUNCEMENT</div>
+  <h1 class="glow">I LOVEEEE<br>YOUUUUU!!!</h1>
+  <h2>KUNJAAAAAAA!!! 💗</h2>
+  <p>
+    In every language, in every universe,
+    and in every possible version of my life...
+    I would still choose you.
+  </p>
+  <button onclick="nextScene(3)">Waittt... there's more 🥹</button>
+</section>
+
+<!-- SCENE 3 -->
+<section class="screen" id="scene3">
+  <div class="small">SOMEWHERE BETWEEN TODAY AND FOREVER</div>
+  <h1>Our Little Universe ✨</h1>
+  <p>
+    I don't know what every tomorrow will look like.
+    I don't know every place we'll visit,
+    every dream we'll chase,
+    or every challenge we'll face.
+  </p>
+  <br>
+  <p>
+    But I know that the thought of having you
+    beside me makes the future feel beautiful.
+  </p>
+  <button onclick="nextScene(4)">There's something in my heart... 💌</button>
+</section>
+
+<!-- SCENE 4 -->
+<section class="screen" id="scene4">
+  <div class="small">A LETTER FROM YOUR AMMU</div>
+  <h2>To my favourite human,</h2>
+
+  <div class="letter">
+    <p id="letterText" class="cursor"></p>
+  </div>
+
+  <button id="letterButton" style="display:none"
+          onclick="nextScene(5)">
+    One last secret... 🌙
+  </button>
+</section>
+
+<!-- SCENE 5 -->
+<section class="screen" id="scene5">
+  <div class="small">AND NOW... A LITTLE GLIMPSE OF FOREVER</div>
+  <h1 class="glow">2035 ✨</h1>
+  <h2>Can you imagine us?</h2>
+  <p>
+    Nine years from now, there's a little story
+    waiting for us.
+  </p>
+  <p style="margin-top:15px">
+    A letter from a future that I secretly dream about.
+  </p>
+  <button onclick="openFuture()">Enter our 2035 story ♡</button>
+  <footer>Until then, and beyond then... always yours. ❤️</footer>
+</section>
+
+<script>
+const futureURL =
+"https://sites.google.com/view/the-unexpected-storyline/the-last-chapter/our-2035-a-letter-from-the-future";
+
+function nextScene(number) {
+  document.querySelectorAll(".screen").forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  document.getElementById("scene" + number).classList.add("active");
+
+  if (number === 4) {
+    startLetter();
+  }
+}
+
+function openFuture() {
+  window.location.href = futureURL;
+}
+
+// Floating heart generator
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["♡", "♥", "💗", "✨"][Math.floor(Math.random() * 4)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 7) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createHeart, 350);
+
+// Live typing letter
+const letter = `My dearest Aadhi,
+
+I wish I could put into words what you mean to me.
+But somehow, even a thousand letters would never
+be enough to explain it all.
+
+You are my favourite notification,
+my most unexpected happiness,
+my favourite person to annoy,
+and the person I want to share
+all my little and big moments with.
+
+I hope life gives you a thousand reasons to smile.
+I hope you achieve everything your heart dreams of.
+And I hope, through all the changing seasons of life,
+we never stop finding happiness in each other.
+
+Thank you for being you.
+Thank you for being my kunja.
+And thank you for making my world
+a little more beautiful.
+
+Happy Birthday, my love.
+
+I LOVE YOUUUUU SO MUCHHHH!!!
+
+Forever and always,
+Your Ammu ❤️`;
+
+let letterStarted = false;
+
+function startLetter() {
+  if (letterStarted) return;
+  letterStarted = true;
+
+  const output = document.getElementById("letterText");
+  const button = document.getElementById("letterButton");
+  let index = 0;
+
+  function type() {
+    if (!document.getElementById("scene4").classList.contains("active")) {
+      return;
+    }
+
+    if (index < letter.length) {
+      output.textContent += letter.charAt(index);
+      index++;
+      setTimeout(type, 43);
+    } else {
+      output.classList.remove("cursor");
+      button.style.display = "inline-block";
+    }
+  }
+
+  type();
+}
+</script>
+
+</body>
+</html>
